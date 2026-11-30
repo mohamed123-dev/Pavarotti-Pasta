@@ -113,3 +113,60 @@ header nav a { padding-block: .28rem; }
 .opera .hero .button { color:var(--ink); background:var(--paper); }
 .opera .cards { gap: 3rem; }
 .opera .dish-image { border-radius:50%; }
+
+/* Page composition */
+.composed { --edge:clamp(1rem,5.5vw,5.5rem); --pad:clamp(1.4rem,5vw,5.2rem); }
+.composed main { width:min(1540px,100%); margin:auto; }
+.composed header { padding:.65rem var(--edge); border:0; }
+.composed .masthead { border-bottom:1px solid currentColor; }
+.composed .redesigned { padding:var(--pad); min-width:0; }
+.composed .redesigned h2 { margin:0 0 1rem; font-size:clamp(2.25rem,4.8vw,4.5rem); }
+.composed .redesigned .intro { margin:0 0 1.25rem; }
+.composed .redesigned .cards { margin:1.4rem 0 0; }
+.composed .redesigned .cards li { min-width:0; }
+.composed .redesigned .dish-link h3 { overflow-wrap:anywhere; }
+.composed .redesigned .button { margin-top:1.15rem; }
+.composed .redesigned.visit { display:block; }
+.composed .contact p { max-width:46ch; }
+.composed .category-index { display:flex; flex-wrap:wrap; gap:.65rem 1.05rem; margin-top:1.55rem; }
+.composed .category-index a { white-space:normal; text-decoration:underline; text-underline-offset:.2em; }
+.composed figure img { border-radius:0; object-fit:cover; }
+.composed .review-panel { max-width:50rem; }
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference){
+    .composed .redesigned .menu-list details,.composed .review-panel {
+      animation:restaurant-enter linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 65%;
+    }
+    .composed .redesigned .menu-list details:focus-within { animation:none; }
+    .composed .postcard img,.composed .cinema-cover img {
+      animation:cover-drift linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+    }
+  }
+}
+@keyframes cover-drift { to { scale:1.12; } }
+@media(prefers-reduced-motion:no-preference){
+  .composed .menu-list details[open] p { animation:menu-open .28s ease-out both; }
+}
+@keyframes menu-open { from{opacity:.35;transform:translateY(-.35rem)} }
+@media(max-width:700px){
+  .composed header { position:relative; min-height:auto; }
+  .composed header nav { justify-content:flex-start; gap:.3rem .9rem; }
+  .composed .category-index { gap:.45rem .9rem; }
+}
+
+
+.opera .marquee { display:grid; grid-template-columns:1fr minmax(170px,.52fr) .62fr; align-items:center; gap:clamp(1rem,3vw,2.5rem); background:var(--ink); color:var(--paper); padding:clamp(2rem,7vw,6rem) var(--edge); }
+.opera .marquee img { aspect-ratio:.7; border-radius:50% 50% 0 0; }
+.opera .marquee .button { background:var(--paper); color:var(--ink); }
+.opera .marquee + .contact { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7rem 1.4rem; background:var(--accent); color:var(--ink); }
+.opera .marquee + .contact .button { background:var(--ink); color:var(--paper); }
+.opera .opera-programme { display:grid; grid-template-columns:.8fr 1.2fr; }
+.opera .opera-programme .cards { grid-template-columns:1fr; gap:1rem; }
+.opera .opera-programme .dish-link { display:flex; align-items:center; gap:1rem; }
+.opera .opera-programme .dish-image { flex:0 0 5rem; }
+@media(max-width:780px){.opera .marquee{grid-template-columns:1fr 1fr}.opera .marquee-caption{grid-column:1/-1}.opera .opera-programme{grid-template-columns:1fr}}
+@media(max-width:430px){.opera .marquee{grid-template-columns:1fr}.opera .marquee .hero-photo{max-width:60%;margin:auto}}
